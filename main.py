@@ -1,4 +1,3 @@
-Make translations if config lang is eng
 from PIL import Image, ImageFont, ImageDraw
 import textwrap
 import art
