@@ -1,4 +1,5 @@
 from PIL import Image, ImageFont, ImageDraw
+from term_image.image import AutoImage
 import textwrap
 import art
 import os
@@ -21,7 +22,7 @@ if not is_config_here:
         config.write(cfg)
 config.read("config.ini")
 
-kgp = bool(config.get("Config", "kgp"))
+kgp = config.getboolean("Config", "kgp")
 lang = config.get("Config", "lang")
 
 translations = {
@@ -140,9 +141,11 @@ match pathchoice:
                         print(t("Число слишком большое!"))
                     else:
 
-                        temppath = os.getcwd() + path + usr + ".jpg"
+                        temppath = os.path.join(os.getcwd(), path.lstrip("/"), usr + ".jpg")
                         if kgp:
-                            displayimg(temppath)
+                            prev = Image.open(temppath)
+                            previmg= AutoImage(prev)
+                            previmg.draw()
                         else:
                             webbrowser.open(f"file:///{temppath}")
                         sure = ''
@@ -174,7 +177,10 @@ match pathchoice:
                     else:
                         temppath = os.getcwd() + path + usr + ".jpg"
                         if kgp:
-                            displayimg(temppath)
+                            prev = Image.open(temppath)
+                            previmg= AutoImage(prev)
+                            previmg.draw()
+
                         else:
                             webbrowser.open(f"file:///{temppath}")
                         sure = ''
